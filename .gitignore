@@ -1,0 +1,24 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build files
+**/bin/
+**/obj/
+
+# Test results
+TestResults/
+
+# Build directories
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# Local environment files
+.env
+.env.*
+!.env.example
