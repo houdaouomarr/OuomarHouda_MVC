@@ -1,7 +1,22 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using OuomarHouda_MVC.Data;
+using OuomarHouda_MVC.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Register the database context
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+builder.Services.AddScoped<
+    IPasswordHasher<UserViewModel>,
+    PasswordHasher<UserViewModel>>();
 
 var app = builder.Build();
 
