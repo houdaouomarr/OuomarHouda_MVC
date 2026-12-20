@@ -12,5 +12,6 @@ namespace OuomarHouda_MVC.Data
         }
 
         public DbSet<UserViewModel> Users { get; set; }
+        public DbSet<JournalEntryViewModel> JournalEntries { get; set; }
     }
 }

@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using OuomarHouda_MVC.Models;
 using OuomarHouda_MVC.Data;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace OuomarHouda_MVC.Controllers
 {
@@ -100,7 +103,45 @@ namespace OuomarHouda_MVC.Controllers
                 return View(model);
             }
 
-            return Content("Login successful! Welcome to Diya.");
+            // Create claims for the authenticated user
+             var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new Claim(ClaimTypes.Name, user.Username),
+                new Claim(ClaimTypes.Email, user.Email)
+            };
+
+            // Create the user's identity
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+
+            // Create the authenticated user
+            var principal = new ClaimsPrincipal(identity);
+
+            // Create the authentication cookie
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                principal
+            );
+
+            // Redirect to the Home page
+            return RedirectToAction("Index", "Home");
+
+
+
+        }
+        // Logs out the current user
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+
+            return RedirectToAction("Index", "Home");
         }
     }
 }
